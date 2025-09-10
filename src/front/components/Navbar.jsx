@@ -1,19 +1,44 @@
+import React from "react";
 import { Link } from "react-router-dom";
+import { AppBar, Toolbar, Typography, Button } from '@mui/material';
+import { useAuth } from "../contexts/AuthContext";
 
-export const Navbar = () => {
+const Navbar = () => {
+	const { isAuthenticated, logout } = useAuth();
 
 	return (
-		<nav className="navbar navbar-light bg-light">
-			<div className="container">
-				<Link to="/">
-					<span className="navbar-brand mb-0 h1">React Boilerplate</span>
-				</Link>
-				<div className="ml-auto">
-					<Link to="/demo">
-						<button className="btn btn-primary">Check the Context in action</button>
+		<AppBar position="static">
+			<Toolbar>
+				<Typography variant="h6" style={{ flexGrow: 1 }}>
+					<Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
+						TasteBook
 					</Link>
-				</div>
-			</div>
-		</nav>
+				</Typography>
+				<Button color="inherit" component={Link} to="/recipes">
+					Recipes
+				</Button>
+				{isAuthenticated() ? (
+					<>
+						<Button color="inherit" component={Link} to="/create-recipe">
+							Create Recipe
+						</Button>
+						<Button color="inherit" onClick={logout}>
+							Logout
+						</Button>
+					</>
+				) : (
+					<>
+						<Button color="inherit" component={Link} to="/login">
+							Login
+						</Button>
+						<Button color="inherit" component={Link} to="/signup">
+							Sign Up
+						</Button>
+					</>
+				)}
+			</Toolbar>
+		</AppBar>
 	);
 };
+
+export default Navbar;
